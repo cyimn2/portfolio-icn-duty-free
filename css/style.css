@@ -21,33 +21,45 @@ figure { margin: 0; }
 .ln { display: block; white-space: nowrap; }
 
 /* ---------- stage ---------- */
+/* transform: scale 은 축소된 비트맵을 다시 늘려 그려 이미지가 깨지므로
+   zoom 으로 축소해 이미지를 실제 표시 크기로 다시 렌더링한다 */
 .viewport {
   position: relative;
   width: 100%;
-  height: calc(var(--sh) * var(--s) * 1px);
   overflow: hidden;
 }
 .page {
-  position: absolute; top: 0; left: 50%;
+  position: relative;
   width: 1920px; height: calc(var(--sh) * 1px);
-  margin-left: -960px;
-  transform: scale(var(--s));
-  transform-origin: 50% 0;
+  margin: 0 auto;
+  zoom: var(--s);
+  isolation: isolate;
+}
+@supports not (zoom: 1) {
+  .viewport { height: calc(var(--sh) * var(--s) * 1px); }
+  .page {
+    position: absolute; top: 0; left: 50%;
+    margin-left: -960px;
+    transform: scale(var(--s));
+    transform-origin: 50% 0;
+  }
 }
 .page > * { position: absolute; }
 
-/* 1920보다 넓은 화면: 풀블리드 배경 가장자리 1px 스트립을 좌우로 연장 */
+/* 1920보다 넓은 화면: 히어로 배경색을 좌우로 연장 (히어로 이미지 아래에 깔림) */
 .page::before,
 .page::after {
   content: ""; position: absolute; top: 0; width: 3000px; height: 1026px;
-  background-repeat: repeat-x; background-size: 1px 1026px;
+  background: #1ca3a6; z-index: -1;
 }
-.page::before { left: -3000px; background-image: url("../assets/hero-edge-l.png"); }
-.page::after  { left: 1920px;  background-image: url("../assets/hero-edge-r.png"); }
+.page::before { left: -3000px; }
+.page::after  { left: 1920px; }
 
-/* ---------- HERO ---------- */
-.hero-bg { left: 0; top: 0; width: 1920px; height: 1026px; overflow: hidden; background: #1ca3a6; }
-.hero-bg img { width: 1920px; height: 1026px; }
+/* ---------- HERO ----------
+   Figma 'icn visual'(2289:34876) 콜라주를 #1ca3a6 위에 2x로 렌더링.
+   콜라주가 1920 오른쪽으로 700px 더 이어지므로(2620px) 넓은 화면에서도 폰이 잘리지 않는다 */
+.hero-bg { left: 0; top: 0; width: 2620px; height: 1026px; overflow: hidden; background: #1ca3a6; }
+.hero-bg img { width: 2620px; height: 1026px; }
 
 .logo  { left: 60px; top: 75px; line-height: 0; }
 .intro { left: 60px; top: 245px; width: 338px; display: flex; flex-direction: column; gap: 28px; color: #fff; }
@@ -142,7 +154,7 @@ figure { margin: 0; }
    MOTION — 우아한형제들 퍼블리싱과 동일
    ========================================================= */
 @keyframes heroIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
-.hero-bg img { transform-origin: 50% 45%; animation: heroIn 1.6s var(--ease) both; }
+.hero-bg img { transform-origin: 960px 45%; animation: heroIn 1.6s var(--ease) both; }
 
 .js .reveal {
   opacity: 0;

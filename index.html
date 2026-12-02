@@ -7,7 +7,7 @@
 <title>인천공항 스마트 면세점 구축 — Portfolio</title>
 <meta name="description" content="혜택 비교부터 출국 전 쇼핑·이동 정보까지 한곳에서 확인하는 인천공항 스마트 면세점 앱 UI 디자인">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 <!-- 첫 페인트 전에 reveal 숨김 상태 확정 -->
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -18,7 +18,7 @@
   <main class="page" id="page">
 
     <!-- ===== HERO ===== -->
-    <div class="hero-bg" aria-hidden="true"><img src="assets/hero.jpg" srcset="assets/hero.jpg 1x, assets/hero@2x.jpg 2x" alt="" width="2620" height="1026"></div>
+    <div class="hero-bg" aria-hidden="true"><img src="assets/hero.jpg?v=2" srcset="assets/hero.jpg?v=2 1x, assets/hero@2x.jpg?v=2 2x" alt="" width="2620" height="1026"></div>
 
     <h1 class="logo reveal"><img src="assets/logo.svg" alt="Incheon Airport" width="192" height="26"></h1>
     <div class="intro">
@@ -91,7 +91,8 @@
     </p>
 
     <!-- Figma 레이어 순서대로 배치 (그림자는 PNG 알파에 포함) -->
-    <img class="phone reveal" style="left:1508px;top:3576px" src="assets/c-05.png" srcset="assets/c-05.png 1x, assets/c-05@2x.png 2x" alt="시즌오프 70% 캠페인 메인 화면" width="412" height="872">
+    <!-- 그림자가 1920 밖까지 퍼지므로 잘리지 않은 974×1229 이미지 사용 (Figma 2299:46870, 폰 = 1523,3593) -->
+    <img class="phone reveal" style="left:1296px;top:3407px" src="assets/c-05.png?v=2" srcset="assets/c-05.png?v=2 1x, assets/c-05@2x.png?v=2 2x" alt="시즌오프 70% 캠페인 메인 화면" width="974" height="1229">
     <img class="phone reveal" style="left:1346px;top:2617px;--d:.16s" src="assets/c-02.png" srcset="assets/c-02.png 1x, assets/c-02@2x.png 2x" alt="면세점별 상품 탭이 있는 홈 화면" width="520" height="885">
     <img class="phone reveal" style="left:98px;top:3601px" src="assets/c-06.png" srcset="assets/c-06.png 1x, assets/c-06@2x.png 2x" alt="면세점별 상품 카드와 오늘의 특가 화면" width="520" height="885">
     <img class="phone reveal" style="left:246px;top:2799px" src="assets/c-03.png" srcset="assets/c-03.png 1x, assets/c-03@2x.png 2x" alt="오늘의 특가 카운트다운 화면" width="520" height="885">
@@ -135,6 +136,6 @@
   </main>
 </div>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
